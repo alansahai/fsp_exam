@@ -1,0 +1,30 @@
+<!-- sum.php -->
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Sum Calculator</title>
+</head>
+
+<body>
+    <h2>Sum of Two Numbers</h2>
+    <form method="POST" action="">
+        <label>Number 1: </label>
+        <input type="number" name="num1"><br><br>
+        <label>Number 2: </label>
+        <input type="number" name="num2"><br><br>
+        <input type="submit" value="Calculate Sum">
+    </form>
+
+
+    <?php
+    if (isset($_POST['num1']) && isset($_POST['num2'])) {
+      $num1 = (float)$_POST['num1'];
+      $num2 = (float)$_POST['num2'];
+      $sum  = $num1 + $num2;
+      echo "<h3>Sum of $num1 and $num2 = $sum</h3>";
+    }
+  ?>
+</body>
+
+</html>

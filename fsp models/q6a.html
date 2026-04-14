@@ -1,0 +1,56 @@
+<!-- boxmodel.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Box Model</title>
+    <style>
+        body {
+            background: #dfe6e9;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .box {
+            background-color: #74b9ff;
+            color: #2d3436;
+            width: 300px;
+            padding: 30px;
+            margin: 40px;
+            border: 6px solid #0984e3;
+            border-radius: 10px;
+            box-shadow: 8px 8px 20px rgba(0, 0, 0, 0.25);
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .box h3 {
+            margin: 0 0 12px 0;
+            color: #2d3436;
+        }
+
+        .inner {
+            background-color: #ffffff;
+            padding: 15px;
+            border: 2px dashed #0984e3;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <h3>CSS Box Model Demo</h3>
+        <div class="inner">
+            <p>Margin : 40px (outer space)</p>
+            <p>Border : 6px solid blue</p>
+            <p>Padding : 30px (inner space)</p>
+            <p>Shadow : 8px 8px 20px</p>
+        </div>
+    </div>
+</body>
+
+</html>

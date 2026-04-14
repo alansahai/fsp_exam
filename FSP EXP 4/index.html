@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Calculator</title>
+    <style>
+        /* Modern Gradient Background */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(120deg, #84fab0 0%, #8fd3f4 100%);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+        }
+
+        /* Glassmorphism Card Style */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            width: 380px;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            text-align: center;
+            border-bottom: 6px solid #007bff;
+            /* Blue Accent */
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #007bff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Interactive Button */
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 16px;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 123, 255, 0.6);
+            background-color: #0056b3;
+        }
+
+        /* Result Display Area */
+        #output-box {
+            margin-top: 25px;
+            text-align: left;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #007bff;
+            display: none;
+            /* Hidden by default */
+            font-size: 14px;
+            line-height: 1.8;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .highlight {
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>Academic Report</h2>
+        <p>Click below to generate student result</p>
+
+        <button onclick="generateReport()">Enter Marks</button>
+
+        <div id="output-box"></div>
+
+        <footer>
+            <p><b>Designed by Alan S (71382302010)</b></p>
+        </footer>
+    </div>
+
+    <script>
+        function generateReport() {
+            // 1. User Input via Prompt
+            let name = prompt("Enter Student Name:");
+
+            if (name) {
+                let m1 = parseInt(prompt("Enter marks for Web Technology:"));
+                let m2 = parseInt(prompt("Enter marks for Data Structures:"));
+                let m3 = parseInt(prompt("Enter marks for Database Systems:"));
+
+                // Validation
+                if (isNaN(m1) || isNaN(m2) || isNaN(m3)) {
+                    alert("Invalid Input! Please enter numeric values for marks.");
+                    return;
+                }
+
+                // 2. Calculations using Array & Math Object
+                let marks = [m1, m2, m3];
+                let total = marks.reduce((a, b) => a + b, 0); // Sum using reduce
+                let avg = total / marks.length;
+                let roundedAvg = Math.round(avg * 100) / 100; // Round to 2 decimals
+
+                // 3. Control Statements for Grading
+                let grade = "";
+                let statusColor = "";
+
+                if (avg >= 90) { grade = "O (Outstanding)"; statusColor = "green"; }
+                else if (avg >= 80) { grade = "A+ (Excellent)"; statusColor = "blue"; }
+                else if (avg >= 70) { grade = "A (Very Good)"; statusColor = "teal"; }
+                else if (avg >= 60) { grade = "B+ (Good)"; statusColor = "orange"; }
+                else { grade = "RA (Reappear)"; statusColor = "red"; }
+
+                // 4. Built-in Date Object
+                let today = new Date();
+                let dateString = today.toLocaleDateString() + " " + today.toLocaleTimeString();
+
+                // 5. DOM Manipulation
+                let outputDiv = document.getElementById("output-box");
+                outputDiv.style.display = "block";
+
+                outputDiv.innerHTML = `
+                    <div style="border-bottom: 1px solid #ddd; padding-bottom: 10px; margin-bottom: 10px;">
+                        <strong>Student:</strong> ${name.toUpperCase()}<br>
+                        <strong>Date:</strong> ${dateString}
+                    </div>
+                    <strong>Marks Obtained:</strong><br>
+                    • Web Technology: ${m1}<br>
+                    • Data Structures: ${m2}<br>
+                    • Database Systems: ${m3}<br>
+                    <hr>
+                    <strong>Total:</strong> <span class="highlight">${total} / 300</span><br>
+                    <strong>Average:</strong> ${roundedAvg}%<br>
+                    <strong>Grade:</strong> <span style="color:${statusColor}; font-weight:bold; font-size:1.1em;">${grade}</span>
+                `;
+            }
+        }
+    </script>
+
+</body>
+
+</html>

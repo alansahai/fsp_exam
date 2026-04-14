@@ -1,0 +1,56 @@
+<!-- changetext.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Change Text Demo</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        #myPara {
+            font-size: 20px;
+            color: #2c3e50;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #e67e22;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #ca6f1e;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>DOM Manipulation Demo</h2>
+    <p id="myPara">This is the original paragraph text.</p>
+    <button onclick="changeText()">Change Text</button>
+
+
+    <script>
+        var toggled = false;
+        function changeText() {
+            var para = document.getElementById('myPara');
+            if (!toggled) {
+                para.innerHTML = 'Text has been changed by JavaScript!';
+                toggled = true;
+            } else {
+                para.innerHTML = 'This is the original paragraph text.';
+                toggled = false;
+            }
+        }
+    </script>
+</body>
+
+</html>

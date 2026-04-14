@@ -1,0 +1,129 @@
+/* 1. Base Settings & Typography */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    /* Dark Gradient Background */
+    background: linear-gradient(45deg, #1a1a2e, #16213e, #0f3460);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    /* Moving background animation */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* 2. Keyframe Animation for Background */
+@keyframes gradientBG {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* 3. The Glass Container (Main Wrapper) */
+.glass-container {
+    background: rgba(255, 255, 255, 0.1);
+    /* Low opacity white */
+    backdrop-filter: blur(10px);
+    /* The "Frost" effect */
+    -webkit-backdrop-filter: blur(10px);
+    /* Safari support */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 40px;
+    width: 90%;
+    max-width: 600px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+/* Header Styling */
+header h1 {
+    font-size: 24px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    /* Text Gradient */
+    background: -webkit-linear-gradient(#00d2ff, #3a7bd5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+header p {
+    font-size: 14px;
+    color: #cfcfcf;
+    margin-top: 0;
+}
+
+/* 4. Content Card with Hover Lift */
+.content-card {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 30px 0;
+    border-left: 5px solid #00d2ff;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.content-card:hover {
+    transform: translateY(-10px);
+    /* Lifts up */
+    box-shadow: 0 10px 20px rgba(0, 210, 255, 0.2);
+    /* Neon glow shadow */
+}
+
+h2 {
+    color: #fff;
+    margin-top: 0;
+}
+
+/* 5. Image Styling with Rotation Animation */
+.visual-section img {
+    width: 100%;
+    max-width: 350px;
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.5s ease;
+}
+
+.visual-section img:hover {
+    transform: scale(1.05) rotate(2deg);
+    border-color: #00d2ff;
+}
+
+/* Footer Styling */
+footer {
+    margin-top: 30px;
+    font-size: 12px;
+    color: #aaa;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+}
+
+.designer {
+    color: #00d2ff;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* Responsive Media Query */
+@media screen and (max-width: 500px) {
+    .glass-container {
+        width: 95%;
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+}

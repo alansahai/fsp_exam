@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SRIT Student Portal</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+background-color:#e9ecef;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+margin:0;
+}
+
+.container{
+background-color:#ffffff;
+width:400px;
+padding:40px;
+border-radius:10px;
+box-shadow:0 4px 20px rgba(0,0,0,0.1);
+border-top:5px solid #0056b3;
+}
+
+h2{
+text-align:center;
+color:#0056b3;
+margin-bottom:30px;
+}
+
+label{
+font-weight:bold;
+color:#495057;
+display:block;
+margin-top:15px;
+}
+
+input[type="text"],input[type="number"]{
+width:100%;
+padding:10px;
+margin-top:5px;
+border:1px solid #ced4da;
+border-radius:5px;
+box-sizing:border-box;
+}
+
+input[type="submit"]{
+width:100%;
+background-color:#0056b3;
+color:white;
+padding:12px;
+border:none;
+border-radius:5px;
+margin-top:25px;
+cursor:pointer;
+font-size:16px;
+}
+
+.footer-text{
+text-align:center;
+margin-top:20px;
+font-size:12px;
+color:#888;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Online Result Portal</h2>
+
+<form action="ResultServlet" method="post">
+
+<label>Student Name:</label>
+<input type="text" name="name" required>
+
+<label>HTML Marks:</label>
+<input type="number" name="html" min="0" max="100" required>
+
+<label>CSS Marks:</label>
+<input type="number" name="css" min="0" max="100" required>
+
+<label>JavaScript Marks:</label>
+<input type="number" name="js" min="0" max="100" required>
+
+<input type="submit" value="Generate Report">
+
+</form>
+
+<div class="footer-text">
+Designed by Alan S (71382302010)
+</div>
+
+</div>
+
+</body>
+</html>
